@@ -18,90 +18,153 @@
   <header class="nav">
     <a href="#home" class="logo">KA<span>.</span></a>
     <nav>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#journey" data-i18n="nav.journey">Journey</a>
+      <a href="#terminal" data-i18n="nav.terminal">Terminal</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
+    <button id="lang-btn" class="lang-btn" aria-label="Switch language">ҚАЗ</button>
   </header>
 
   <main>
     <!-- ===== БАСТЫ БӨЛІМ (HERO) ===== -->
     <section id="home" class="hero">
       <img src="avatar.jpg" class="avatar reveal" alt="Kayr Ali Nuraliyev">
-      <p class="hello reveal" style="--d:1">Hi, I'm</p>
+      <p class="hello reveal" style="--d:1" data-i18n="hero.hello">Hi, I'm</p>
       <h1 class="reveal" style="--d:2">Kayr Ali Nuraliyev</h1>
       <p class="role reveal" style="--d:3">
         <span class="mono">&gt;</span> <span id="typed"></span><span class="caret">|</span>
       </p>
-      <p class="lead reveal" style="--d:4">
+      <p class="lead reveal" style="--d:4" data-i18n="hero.lead">
         I build web apps and tools that solve real problems.
-        Currently focused on open source and hackathons.
       </p>
       <div class="buttons reveal" style="--d:5">
-        <a href="#projects" class="btn primary">View projects</a>
-        <a href="#contact" class="btn">Contact me</a>
+        <a href="#projects" class="btn primary" data-i18n="hero.btnProjects">View projects</a>
+        <a href="#contact" class="btn" data-i18n="hero.btnContact">Contact me</a>
       </div>
     </section>
 
-    <!-- ===== ӨЗІМ ТУРАЛЫ ===== -->
+    <!-- ===== 01. ӨЗІМ ТУРАЛЫ + ҚАЗІР ===== -->
     <section id="about">
-      <h2 class="reveal"><span class="mono">01.</span> About me</h2>
+      <h2 class="reveal"><span class="mono">01.</span> <span data-i18n="about.title">About me</span></h2>
       <div class="about-grid">
         <div class="reveal" style="--d:1">
-          <p>
-            I'm a 3rd-year <strong>Computer Engineering and Software</strong> student at
-            <strong>L.N. Gumilyov Eurasian National University</strong> in Astana, Kazakhstan.
-          </p>
-          <p>
-            I enjoy turning ideas into working products — from databases and back-end logic
-            to clean, fast interfaces. My goal is to build open-source tools that people
-            actually use, win hackathons and grow as an engineer in a strong team.
-          </p>
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
         </div>
         <div class="stats reveal" style="--d:2">
-          <div class="stat"><b>3rd</b><span>year student</span></div>
-          <div class="stat"><b>8+</b><span>languages &amp; tech</span></div>
-          <div class="stat"><b id="projects-count">0</b><span>projects</span></div>
+          <div class="stat"><b data-i18n="stat.yearNum">3rd</b><span data-i18n="stat.year">year student</span></div>
+          <div class="stat"><b>8+</b><span data-i18n="stat.tech">languages &amp; tech</span></div>
+          <div class="stat"><b id="projects-count">0</b><span data-i18n="stat.projects">projects live</span></div>
         </div>
+      </div>
+
+      <!-- «Қазір не істеп жатырмын» -->
+      <div class="card now reveal" style="--d:3">
+        <div class="now-head">
+          <h3><span class="pulse"></span> <span data-i18n="now.title">Now</span></h3>
+          <small data-i18n="now.updated">Updated: December 2026</small>
+        </div>
+        <ul>
+          <li data-i18n="now.1"></li>
+          <li data-i18n="now.2"></li>
+          <li data-i18n="now.3"></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ===== ДАҒДЫЛАР ===== -->
+    <!-- ===== 02. ДАҒДЫЛАР ===== -->
     <section id="skills">
-      <h2 class="reveal"><span class="mono">02.</span> Skills</h2>
+      <h2 class="reveal"><span class="mono">02.</span> <span data-i18n="skills.title">Skills</span></h2>
       <div class="skills-grid">
         <div class="card reveal" style="--d:1">
-          <h3>Languages</h3>
+          <h3 data-i18n="skills.languages">Languages</h3>
           <ul class="tags"><li>JavaScript</li><li>Python</li><li>C++</li><li>C</li><li>C#</li><li>Java</li></ul>
         </div>
         <div class="card reveal" style="--d:2">
-          <h3>Web</h3>
+          <h3 data-i18n="skills.web">Web</h3>
           <ul class="tags"><li>HTML</li><li>CSS</li><li>ASP.NET</li></ul>
         </div>
         <div class="card reveal" style="--d:3">
-          <h3>Databases</h3>
+          <h3 data-i18n="skills.db">Databases</h3>
           <ul class="tags"><li>PostgreSQL</li><li>SQL Server</li><li>SQL</li></ul>
         </div>
         <div class="card reveal" style="--d:4">
-          <h3>Tools</h3>
+          <h3 data-i18n="skills.tools">Tools</h3>
           <ul class="tags"><li>Git</li><li>GitHub</li><li>Visual Studio</li><li>VS Code</li><li>DBeaver</li></ul>
+        </div>
+        <div class="card ai-card reveal" style="--d:5">
+          <h3>✨ <span data-i18n="skills.ai">AI tools</span></h3>
+          <ul class="tags"><li>Claude</li><li>ChatGPT</li><li>Gemini</li></ul>
+          <p class="ai-note" data-i18n="skills.aiNote"></p>
         </div>
       </div>
     </section>
 
-    <!-- ===== ЖОБАЛАР (projects.js файлынан автоматты түрде толады) ===== -->
+    <!-- ===== 03. GITHUB СТАТИСТИКАСЫ (GitHub API-дан тірі деректер) ===== -->
+    <section id="github">
+      <h2 class="reveal"><span class="mono">03.</span> <span data-i18n="gh.title">GitHub in numbers</span></h2>
+      <div class="gh-grid reveal" style="--d:1">
+        <div class="stat"><b class="count" id="gh-repos">–</b><span data-i18n="gh.repos">public repos</span></div>
+        <div class="stat"><b class="count" id="gh-stars">–</b><span data-i18n="gh.stars">stars earned</span></div>
+        <div class="stat"><b class="count" id="gh-followers">–</b><span data-i18n="gh.followers">followers</span></div>
+      </div>
+      <div class="card reveal" style="--d:2">
+        <h3 data-i18n="gh.langs">Languages across my repos</h3>
+        <div id="gh-langs" class="bars"></div>
+        <small class="muted"><span class="pulse"></span> <span data-i18n="gh.live">Live data from the GitHub API</span></small>
+      </div>
+    </section>
+
+    <!-- ===== 04. ЖОБАЛАР (projects.js файлынан автоматты түрде толады) ===== -->
     <section id="projects">
-      <h2 class="reveal"><span class="mono">03.</span> Projects</h2>
+      <h2 class="reveal"><span class="mono">04.</span> <span data-i18n="projects.title">Projects</span></h2>
       <div id="projects-grid" class="projects-grid"></div>
     </section>
 
-    <!-- ===== БАЙЛАНЫС ===== -->
+    <!-- ===== 05. МЕНІҢ ЖОЛЫМ (TIMELINE) ===== -->
+    <section id="journey">
+      <h2 class="reveal"><span class="mono">05.</span> <span data-i18n="journey.title">Journey</span></h2>
+      <ol class="timeline">
+        <li class="reveal" style="--d:1">
+          <span class="t-date" data-i18n="t1.date"></span>
+          <h3 data-i18n="t1.title"></h3><p data-i18n="t1.desc"></p>
+        </li>
+        <li class="reveal" style="--d:2">
+          <span class="t-date" data-i18n="t2.date"></span>
+          <h3 data-i18n="t2.title"></h3><p data-i18n="t2.desc"></p>
+        </li>
+        <li class="reveal current" style="--d:3">
+          <span class="t-date" data-i18n="t3.date"></span>
+          <h3 data-i18n="t3.title"></h3><p data-i18n="t3.desc"></p>
+        </li>
+        <li class="reveal future" style="--d:4">
+          <span class="t-date" data-i18n="t4.date"></span>
+          <h3 data-i18n="t4.title"></h3><p data-i18n="t4.desc"></p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== 06. ИНТЕРАКТИВТІ ТЕРМИНАЛ ===== -->
+    <section id="terminal">
+      <h2 class="reveal"><span class="mono">06.</span> <span data-i18n="term.title">Terminal</span></h2>
+      <p class="reveal" style="--d:1" data-i18n="term.hint"></p>
+      <div class="terminal reveal" style="--d:2">
+        <div class="term-bar"><i></i><i></i><i></i><span>ali@portfolio: ~</span></div>
+        <div id="term-out" class="term-out"></div>
+        <label class="term-line">
+          <span class="prompt">ali@portfolio:~$</span>
+          <input id="term-in" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal input">
+        </label>
+      </div>
+    </section>
+
+    <!-- ===== 07. БАЙЛАНЫС ===== -->
     <section id="contact">
-      <h2 class="reveal"><span class="mono">04.</span> Contact</h2>
-      <p class="lead reveal" style="--d:1">
-        Open to internships, junior roles and hackathon teams. Let's build something together.
-      </p>
+      <h2 class="reveal"><span class="mono">07.</span> <span data-i18n="contact.title">Contact</span></h2>
+      <p class="lead reveal" style="--d:1" data-i18n="contact.lead"></p>
       <div class="contacts reveal" style="--d:2">
         <a class="card contact" href="mailto:nmukhamedali8@gmail.com">
           <span>Email</span><b>nmukhamedali8@gmail.com</b>
@@ -120,10 +183,11 @@
   </main>
 
   <footer>
-    <p>© <span id="year"></span> Kayr Ali Nuraliyev · Built from scratch with HTML, CSS &amp; JS</p>
+    <p>© <span id="year"></span> Kayr Ali Nuraliyev · <span data-i18n="footer.built">Built from scratch with HTML, CSS &amp; JS</span></p>
   </footer>
 
-  <!-- Алдымен жобалар тізімі, содан кейін негізгі скрипт -->
+  <!-- Реті маңызды: алдымен деректер, содан кейін негізгі скрипт -->
+  <script src="i18n.js"></script>
   <script src="projects.js"></script>
   <script src="script.js"></script>
 </body>
