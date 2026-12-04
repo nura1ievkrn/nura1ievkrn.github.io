@@ -22,25 +22,51 @@ function countUp(el, target, ms = 1200) {
   requestAnimationFrame(tick);
 }
 
-// ===== 1. ТІЛ (EN / KK) =====
-let lang = store.get("lang") || "en";
+// ===== 1. ТІЛ (KAZ / RU / EN) =====
+let lang = store.get("lang");
+if (!I18N[lang]) lang = "en";
 const t = key => I18N[lang][key] ?? key;   // кілт бойынша аударма алу
+
+// LANGS тізімінен (i18n.js) тіл батырмаларын жасаймыз
+const langSwitch = document.getElementById("lang-switch");
+LANGS.forEach(({ code, label }) => {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.dataset.lang = code;
+  b.addEventListener("click", () => setLang(code));
+  langSwitch.appendChild(b);
+});
+
+function setLang(code) {
+  lang = code;
+  store.set("lang", lang);
+  applyLang();
+}
 
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => {
     el.innerHTML = t(el.dataset.i18n);
   });
-  document.getElementById("lang-btn").textContent = lang === "en" ? "ҚАЗ" : "EN";
+  langSwitch.querySelectorAll("button").forEach(b => {
+    b.classList.toggle("active", b.dataset.lang === lang);
+    b.setAttribute("aria-pressed", b.dataset.lang === lang);
+  });
   renderProjects();
   restartTyping();
 }
 
-document.getElementById("lang-btn").addEventListener("click", () => {
-  lang = lang === "en" ? "kk" : "en";
-  store.set("lang", lang);
-  applyLang();
+// ===== 1.1 ТЕЛЕФОН МӘЗІРІ (burger) =====
+const header = document.querySelector(".nav");
+const burger = document.getElementById("burger");
+burger.addEventListener("click", () => {
+  const open = header.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open);
 });
+// Сілтемені басқанда мәзір жабылады
+document.querySelectorAll(".nav nav a").forEach(a =>
+  a.addEventListener("click", () => { header.classList.remove("open"); burger.setAttribute("aria-expanded", false); })
+);
 
 // ===== 2. ЖОБА КАРТОЧКАЛАРЫ =====
 const grid = document.getElementById("projects-grid");
@@ -151,18 +177,22 @@ const COMMANDS = {
   projects   list of projects
   contact    how to reach me
   github     open my GitHub
-  lang       switch EN / KK
+  lang       switch language (KAZ / RU / EN)
   date       current date
   clear      clear the screen`,
-  whoami: () => "Kayr Ali Nuraliyev — CS student @ ENU, Astana 🇰🇿",
+  whoami: () => "Kayr Ali Nuraliyev — Computer Engineering student, L.N. Gumilyov ENU, Astana",
   about: () => "3rd-year Computer Engineering and Software student. I build tools that solve real problems.",
   skills: () => "JavaScript · Python · C++ · C · C# · Java · HTML/CSS · ASP.NET · PostgreSQL · SQL Server · Git",
   projects: () => PROJECTS.map(p => `${p.status === "live" ? "[live]" : "[soon]"} ${p.title.en}`).join("\n"),
   contact: () => "email:    nmukhamedali8@gmail.com\ntelegram: @nura1iev_krn\nlinkedin: /in/ali-nuraliev-9852243b0",
   github: () => { window.open(`https://github.com/${GITHUB_USER}`, "_blank"); return "Opening GitHub..."; },
-  lang: () => { document.getElementById("lang-btn").click(); return `Language: ${lang.toUpperCase()}`; },
+  lang: () => {
+    const codes = LANGS.map(l => l.code);
+    setLang(codes[(codes.indexOf(lang) + 1) % codes.length]);
+    return `Language: ${LANGS.find(l => l.code === lang).label}`;
+  },
   date: () => new Date().toString(),
-  sudo: () => "Nice try 😄 Permission denied.\nBut you can hire me: nmukhamedali8@gmail.com",
+  sudo: () => "Permission denied.\nBut you can always reach me: nmukhamedali8@gmail.com",
   clear: () => { out.innerHTML = ""; return null; }
 };
 

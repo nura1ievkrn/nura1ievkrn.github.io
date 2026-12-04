@@ -25,7 +25,12 @@
       <a href="#terminal" data-i18n="nav.terminal">Terminal</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
-    <button id="lang-btn" class="lang-btn" aria-label="Switch language">ҚАЗ</button>
+    <div class="nav-right">
+      <!-- Тіл ауыстырғыш: батырмаларды script.js LANGS тізімінен жасайды -->
+      <div id="lang-switch" class="lang-switch" role="group" aria-label="Language"></div>
+      <!-- Телефонға арналған мәзір батырмасы -->
+      <button id="burger" class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
   </header>
 
   <main>
@@ -96,7 +101,7 @@
           <ul class="tags"><li>Git</li><li>GitHub</li><li>Visual Studio</li><li>VS Code</li><li>DBeaver</li></ul>
         </div>
         <div class="card ai-card reveal" style="--d:5">
-          <h3>✨ <span data-i18n="skills.ai">AI tools</span></h3>
+          <h3 data-i18n="skills.ai">AI tools</h3>
           <ul class="tags"><li>Claude</li><li>ChatGPT</li><li>Gemini</li></ul>
           <p class="ai-note" data-i18n="skills.aiNote"></p>
         </div>
