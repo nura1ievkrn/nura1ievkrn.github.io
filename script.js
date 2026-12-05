@@ -83,7 +83,15 @@ function renderProjects() {
     if (p.demo) links.push(`<a href="${p.demo}" target="_blank" rel="noopener">${t("p.demo")}</a>`);
     if (p.code) links.push(`<a href="${p.code}" target="_blank" rel="noopener">${t("p.code")}</a>`);
 
-    card.innerHTML = `
+    // Скриншот бар болса — мұқаба ретінде көрсетеміз
+    const cover = p.images && p.images.length
+      ? `<button class="cover" data-project="${i}" aria-label="${p.title[lang]}">
+           <img src="${p.images[0]}" alt="${p.title[lang]}" loading="lazy">
+           ${p.images.length > 1 ? `<span class="cover-count">1 / ${p.images.length}</span>` : ""}
+         </button>`
+      : "";
+
+    card.innerHTML = cover + `
       <span class="badge ${p.status}">${p.status === "live" ? t("p.live") : t("p.soon")}</span>
       <h3>${p.title[lang]}</h3>
       <p>${p.description[lang]}</p>
@@ -95,6 +103,46 @@ function renderProjects() {
   document.getElementById("projects-count").textContent =
     PROJECTS.filter(p => p.status === "live").length;
 }
+
+// ===== 2.1 LIGHTBOX: скриншоттарды үлкейтіп көру =====
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lb-img");
+const lbCap = document.getElementById("lb-cap");
+let lbImages = [], lbIndex = 0, lbTitle = "";
+
+function showLb() {
+  lbImg.src = lbImages[lbIndex];
+  lbCap.textContent = `${lbTitle} · ${lbIndex + 1} / ${lbImages.length}`;
+  lb.classList.toggle("single", lbImages.length < 2);
+}
+function openLb(project) {
+  lbImages = project.images; lbIndex = 0; lbTitle = project.title[lang];
+  showLb();
+  lb.hidden = false;
+  requestAnimationFrame(() => lb.classList.add("show"));
+  document.body.style.overflow = "hidden";
+}
+function closeLb() {
+  lb.classList.remove("show");
+  document.body.style.overflow = "";
+  setTimeout(() => { lb.hidden = true; }, 250);
+}
+function stepLb(d) { lbIndex = (lbIndex + d + lbImages.length) % lbImages.length; showLb(); }
+
+grid.addEventListener("click", e => {
+  const btn = e.target.closest(".cover");
+  if (btn) openLb(PROJECTS[btn.dataset.project]);
+});
+lb.querySelector(".lb-close").addEventListener("click", closeLb);
+lb.querySelector(".lb-prev").addEventListener("click", () => stepLb(-1));
+lb.querySelector(".lb-next").addEventListener("click", () => stepLb(1));
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", e => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowLeft") stepLb(-1);
+  if (e.key === "ArrowRight") stepLb(1);
+});
 
 // ===== 3. ЖАЗЫЛЫП ЖАТҚАН МӘТІН (typing effect) =====
 const typed = document.getElementById("typed");
@@ -180,11 +228,11 @@ const COMMANDS = {
   lang       switch language (KAZ / RU / EN)
   date       current date
   clear      clear the screen`,
-  whoami: () => "Kayr Ali Nuraliyev — Computer Engineering student, L.N. Gumilyov ENU, Astana",
+  whoami: () => "Kayrali Nuraliyev — Computer Engineering student, L.N. Gumilyov ENU, Astana",
   about: () => "3rd-year Computer Engineering and Software student. I build tools that solve real problems.",
   skills: () => "JavaScript · Python · C++ · C · C# · Java · HTML/CSS · ASP.NET · PostgreSQL · SQL Server · Git",
   projects: () => PROJECTS.map(p => `${p.status === "live" ? "[live]" : "[soon]"} ${p.title.en}`).join("\n"),
-  contact: () => "email:    nmukhamedali8@gmail.com\ntelegram: @nura1iev_krn\nlinkedin: /in/ali-nuraliev-9852243b0",
+  contact: () => "email:    nmukhamedali8@gmail.com\ntelegram: @nura1iev_krn\nlinkedin: /in/kayrali-nuraliyev-9852243b0",
   github: () => { window.open(`https://github.com/${GITHUB_USER}`, "_blank"); return "Opening GitHub..."; },
   lang: () => {
     const codes = LANGS.map(l => l.code);

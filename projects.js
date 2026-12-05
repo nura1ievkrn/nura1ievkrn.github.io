@@ -2,6 +2,8 @@
 // Жаңа жоба жасасаң, осы тізімге бір { ... } блогын қос — сайт өзі карточка шығарады.
 // status: "live" — дайын, "soon" — әзірленуде.
 // title мен description үш тілде: en, kk, ru.
+// images: скриншоттар тізімі. Суретті images/projects/ папкасына салып, атын осында жаз.
+//   Бірінші сурет карточканың мұқабасы болады, басқанда барлығы үлкейіп ашылады.
 
 const PROJECTS = [
   {
@@ -13,6 +15,7 @@ const PROJECTS = [
     },
     tags: ["HTML", "CSS", "JavaScript"],
     status: "live",
+    images: ["images/projects/portfolio-1.png", "images/projects/portfolio-2.png"],
     demo: "https://nura1ievkrn.github.io",
     code: "https://github.com/nura1ievkrn/nura1ievkrn.github.io"
   },

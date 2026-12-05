@@ -3,8 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kayr Ali Nuraliyev — Software Developer</title>
-  <meta name="description" content="Portfolio of Kayr Ali Nuraliyev — Computer Engineering and Software student at L.N. Gumilyov Eurasian National University.">
+  <title>Kayrali Nuraliyev — Software Developer</title>
+  <meta name="description" content="Portfolio of Kayrali Nuraliyev — Computer Engineering and Software student at L.N. Gumilyov Eurasian National University.">
+  <!-- Сілтеме превьюі (Telegram, WhatsApp, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nura1ievkrn.github.io/">
+  <meta property="og:title" content="Kayrali Nuraliyev — Software Developer">
+  <meta property="og:description" content="Computer Engineering student at L.N. Gumilyov ENU. I build web apps and tools that solve real problems.">
+  <meta property="og:image" content="https://nura1ievkrn.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="icon" href="avatar.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -36,9 +47,9 @@
   <main>
     <!-- ===== БАСТЫ БӨЛІМ (HERO) ===== -->
     <section id="home" class="hero">
-      <img src="avatar.jpg" class="avatar reveal" alt="Kayr Ali Nuraliyev">
+      <img src="avatar.jpg" class="avatar reveal" alt="Kayrali Nuraliyev">
       <p class="hello reveal" style="--d:1" data-i18n="hero.hello">Hi, I'm</p>
-      <h1 class="reveal" style="--d:2">Kayr Ali Nuraliyev</h1>
+      <h1 class="reveal" style="--d:2">Kayrali Nuraliyev</h1>
       <p class="role reveal" style="--d:3">
         <span class="mono">&gt;</span> <span id="typed"></span><span class="caret">|</span>
       </p>
@@ -177,8 +188,8 @@
         <a class="card contact" href="https://t.me/nura1iev_krn" target="_blank" rel="noopener">
           <span>Telegram</span><b>@nura1iev_krn</b>
         </a>
-        <a class="card contact" href="https://www.linkedin.com/in/ali-nuraliev-9852243b0/" target="_blank" rel="noopener">
-          <span>LinkedIn</span><b>Ali Nuraliev</b>
+        <a class="card contact" href="https://www.linkedin.com/in/kayrali-nuraliyev-9852243b0/" target="_blank" rel="noopener">
+          <span>LinkedIn</span><b>Kayrali Nuraliyev</b>
         </a>
         <a class="card contact" href="https://github.com/nura1ievkrn" target="_blank" rel="noopener">
           <span>GitHub</span><b>nura1ievkrn</b>
@@ -188,8 +199,16 @@
   </main>
 
   <footer>
-    <p>© <span id="year"></span> Kayr Ali Nuraliyev · <span data-i18n="footer.built">Built from scratch with HTML, CSS &amp; JS</span></p>
+    <p>© <span id="year"></span> Kayrali Nuraliyev · <span data-i18n="footer.built">Built from scratch with HTML, CSS &amp; JS</span></p>
   </footer>
+
+  <!-- Скриншоттарды үлкейтіп көрсететін терезе (lightbox) -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lb-close" aria-label="Close">×</button>
+    <button class="lb-prev" aria-label="Previous">‹</button>
+    <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <button class="lb-next" aria-label="Next">›</button>
+  </div>
 
   <!-- Реті маңызды: алдымен деректер, содан кейін негізгі скрипт -->
   <script src="i18n.js"></script>
