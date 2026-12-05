@@ -31,9 +31,9 @@
     <nav>
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#experience" data-i18n="nav.experience">Experience</a>
       <a href="#projects" data-i18n="nav.projects">Projects</a>
-      <a href="#journey" data-i18n="nav.journey">Journey</a>
-      <a href="#terminal" data-i18n="nav.terminal">Terminal</a>
+      <a href="#education" data-i18n="nav.education">Education</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="nav-right">
@@ -72,22 +72,9 @@
         </div>
         <div class="stats reveal" style="--d:2">
           <div class="stat"><b data-i18n="stat.yearNum">3rd</b><span data-i18n="stat.year">year student</span></div>
-          <div class="stat"><b>8+</b><span data-i18n="stat.tech">languages &amp; tech</span></div>
-          <div class="stat"><b id="projects-count">0</b><span data-i18n="stat.projects">projects live</span></div>
+          <div class="stat"><b>3.67</b><span data-i18n="stat.gpa">GPA out of 4.0</span></div>
+          <div class="stat"><b>8+</b><span data-i18n="stat.tech">languages &amp; technologies</span></div>
         </div>
-      </div>
-
-      <!-- «Қазір не істеп жатырмын» -->
-      <div class="card now reveal" style="--d:3">
-        <div class="now-head">
-          <h3><span class="pulse"></span> <span data-i18n="now.title">Now</span></h3>
-          <small data-i18n="now.updated">Updated: December 2026</small>
-        </div>
-        <ul>
-          <li data-i18n="now.1"></li>
-          <li data-i18n="now.2"></li>
-          <li data-i18n="now.3"></li>
-        </ul>
       </div>
     </section>
 
@@ -119,9 +106,34 @@
       </div>
     </section>
 
-    <!-- ===== 03. GITHUB СТАТИСТИКАСЫ (GitHub API-дан тірі деректер) ===== -->
+
+    <!-- ===== 03. ТӘЖІРИБЕ ===== -->
+    <section id="experience">
+      <h2 class="reveal"><span class="mono">03.</span> <span data-i18n="exp.title">Experience</span></h2>
+      <ol class="timeline">
+        <li class="reveal current" style="--d:1">
+          <span class="t-date" data-i18n="e1.date"></span>
+          <h3><span data-i18n="e1.role"></span> · <a class="org" href="https://www.instagram.com/oyan.tech/" target="_blank" rel="noopener">Oyan.tech ↗</a></h3>
+          <p data-i18n="e1.desc"></p>
+          <ul class="tags"><li>AI tools</li><li>ElevenLabs</li><li>Automation</li><li>Video</li></ul>
+        </li>
+        <li class="reveal" style="--d:2">
+          <span class="t-date" data-i18n="e2.date"></span>
+          <h3><span data-i18n="e2.role"></span> · <span class="org">FarabiBilim</span></h3>
+          <p data-i18n="e2.desc"></p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== 04. ЖОБАЛАР (projects.js файлынан автоматты түрде толады) ===== -->
+    <section id="projects">
+      <h2 class="reveal"><span class="mono">04.</span> <span data-i18n="projects.title">Projects</span></h2>
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <!-- ===== 05. GITHUB СТАТИСТИКАСЫ (GitHub API-дан тірі деректер) ===== -->
     <section id="github">
-      <h2 class="reveal"><span class="mono">03.</span> <span data-i18n="gh.title">GitHub in numbers</span></h2>
+      <h2 class="reveal"><span class="mono">05.</span> <span data-i18n="gh.title">GitHub in numbers</span></h2>
       <div class="gh-grid reveal" style="--d:1">
         <div class="stat"><b class="count" id="gh-repos">–</b><span data-i18n="gh.repos">public repos</span></div>
         <div class="stat"><b class="count" id="gh-stars">–</b><span data-i18n="gh.stars">stars earned</span></div>
@@ -134,38 +146,37 @@
       </div>
     </section>
 
-    <!-- ===== 04. ЖОБАЛАР (projects.js файлынан автоматты түрде толады) ===== -->
-    <section id="projects">
-      <h2 class="reveal"><span class="mono">04.</span> <span data-i18n="projects.title">Projects</span></h2>
-      <div id="projects-grid" class="projects-grid"></div>
+    <!-- ===== 06. БІЛІМ, СЕРТИФИКАТТАР, ТІЛДЕР ===== -->
+    <section id="education">
+      <h2 class="reveal"><span class="mono">06.</span> <span data-i18n="edu.title">Education</span></h2>
+      <div class="edu-grid">
+        <div class="card reveal" style="--d:1">
+          <span class="t-date">2024 – 2028</span>
+          <h3 data-i18n="edu.uni"></h3>
+          <p data-i18n="edu.degree"></p>
+          <p class="gpa">GPA <b>3.67</b> / 4.0</p>
+        </div>
+        <div class="card reveal" style="--d:2">
+          <span class="t-date" data-i18n="cert.date"></span>
+          <h3 data-i18n="cert.title"></h3>
+          <p data-i18n="cert.desc"></p>
+          <a class="more" href="docs/ai-sana-certificate.pdf" target="_blank" rel="noopener" data-i18n="cert.view">View certificate ↗</a>
+        </div>
+      </div>
+      <div class="card langs reveal" style="--d:3">
+        <h3 data-i18n="langs.title">Languages</h3>
+        <ul>
+          <li><b data-i18n="langs.kk"></b><span data-i18n="langs.kkLevel"></span></li>
+          <li><b data-i18n="langs.ru"></b><span data-i18n="langs.ruLevel"></span></li>
+          <li><b data-i18n="langs.en"></b><span data-i18n="langs.enLevel"></span></li>
+        </ul>
+      </div>
     </section>
 
-    <!-- ===== 05. МЕНІҢ ЖОЛЫМ (TIMELINE) ===== -->
-    <section id="journey">
-      <h2 class="reveal"><span class="mono">05.</span> <span data-i18n="journey.title">Journey</span></h2>
-      <ol class="timeline">
-        <li class="reveal" style="--d:1">
-          <span class="t-date" data-i18n="t1.date"></span>
-          <h3 data-i18n="t1.title"></h3><p data-i18n="t1.desc"></p>
-        </li>
-        <li class="reveal" style="--d:2">
-          <span class="t-date" data-i18n="t2.date"></span>
-          <h3 data-i18n="t2.title"></h3><p data-i18n="t2.desc"></p>
-        </li>
-        <li class="reveal current" style="--d:3">
-          <span class="t-date" data-i18n="t3.date"></span>
-          <h3 data-i18n="t3.title"></h3><p data-i18n="t3.desc"></p>
-        </li>
-        <li class="reveal future" style="--d:4">
-          <span class="t-date" data-i18n="t4.date"></span>
-          <h3 data-i18n="t4.title"></h3><p data-i18n="t4.desc"></p>
-        </li>
-      </ol>
-    </section>
 
-    <!-- ===== 06. ИНТЕРАКТИВТІ ТЕРМИНАЛ ===== -->
+    <!-- ===== 07. ИНТЕРАКТИВТІ ТЕРМИНАЛ ===== -->
     <section id="terminal">
-      <h2 class="reveal"><span class="mono">06.</span> <span data-i18n="term.title">Terminal</span></h2>
+      <h2 class="reveal"><span class="mono">07.</span> <span data-i18n="term.title">Terminal</span></h2>
       <p class="reveal" style="--d:1" data-i18n="term.hint"></p>
       <div class="terminal reveal" style="--d:2">
         <div class="term-bar"><i></i><i></i><i></i><span>ali@portfolio: ~</span></div>
@@ -177,9 +188,9 @@
       </div>
     </section>
 
-    <!-- ===== 07. БАЙЛАНЫС ===== -->
+    <!-- ===== 08. БАЙЛАНЫС ===== -->
     <section id="contact">
-      <h2 class="reveal"><span class="mono">07.</span> <span data-i18n="contact.title">Contact</span></h2>
+      <h2 class="reveal"><span class="mono">08.</span> <span data-i18n="contact.title">Contact</span></h2>
       <p class="lead reveal" style="--d:1" data-i18n="contact.lead"></p>
       <div class="contacts reveal" style="--d:2">
         <a class="card contact" href="mailto:nmukhamedali8@gmail.com">

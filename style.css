@@ -227,13 +227,13 @@ footer p { margin: 0; font-size: .85rem; }
   content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px;
   background: linear-gradient(var(--accent), var(--accent-2), transparent);
 }
-.timeline li { position: relative; padding-bottom: 32px; }
-.timeline li::before {                /* нүкте */
+.timeline > li { position: relative; padding-bottom: 32px; }
+.timeline > li::before {                /* нүкте */
   content: ""; position: absolute; left: -32px; top: 6px; width: 16px; height: 16px;
   border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
 }
-.timeline li.current::before { background: var(--accent); box-shadow: 0 0 16px var(--accent); }
-.timeline li.future::before { border-style: dashed; border-color: var(--muted); }
+.timeline > li.current::before { background: var(--accent); box-shadow: 0 0 16px var(--accent); }
+.timeline > li.future::before { border-style: dashed; border-color: var(--muted); }
 .timeline li.future h3, .timeline li.future p { opacity: .7; }
 .t-date { font: .8rem "JetBrains Mono", monospace; color: var(--accent-2); }
 .timeline h3 { margin: 2px 0 4px; }
@@ -339,4 +339,23 @@ code { font-family: "JetBrains Mono", monospace; color: var(--accent-2); }
   .cover { margin: -20px -20px 16px; }
   .lb-prev, .lb-next { position: absolute; bottom: 24px; }
   .lb-prev { left: 30%; } .lb-next { right: 30%; }
+}
+
+/* ===== 17. ТӘЖІРИБЕ, БІЛІМ, ТІЛДЕР ===== */
+.timeline .org { color: var(--accent-2); font-weight: 600; }
+.timeline a.org:hover { text-decoration: underline; }
+.timeline .tags { margin-top: 10px; }
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+.edu-grid h3 { margin: 4px 0 8px; line-height: 1.4; }
+.edu-grid p { margin-bottom: 8px; }
+.gpa { color: var(--text); }
+.gpa b { font-size: 1.2rem; }
+.more { color: var(--accent-2); font-size: .9rem; }
+.more:hover { text-decoration: underline; }
+.langs ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.langs li { display: flex; flex-direction: column; }
+.langs li b { font-weight: 600; }
+.langs li span { color: var(--muted); font-size: .9rem; }
+@media (max-width: 720px) {
+  .edu-grid, .langs ul { grid-template-columns: 1fr; }
 }

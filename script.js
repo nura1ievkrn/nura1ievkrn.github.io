@@ -100,8 +100,6 @@ function renderProjects() {
     `;
     grid.appendChild(card);
   });
-  document.getElementById("projects-count").textContent =
-    PROJECTS.filter(p => p.status === "live").length;
 }
 
 // ===== 2.1 LIGHTBOX: скриншоттарды үлкейтіп көру =====
@@ -224,14 +222,16 @@ const COMMANDS = {
   skills     tech stack
   projects   list of projects
   contact    how to reach me
+  education  education and certificates
   github     open my GitHub
   lang       switch language (KAZ / RU / EN)
   date       current date
   clear      clear the screen`,
   whoami: () => "Kayrali Nuraliyev — Computer Engineering student, L.N. Gumilyov ENU, Astana",
-  about: () => "3rd-year Computer Engineering and Software student. I build tools that solve real problems.",
+  about: () => "3rd-year Computer Engineering and Software student (GPA 3.67/4.0).\nInterests: full-stack development and AI automation.",
   skills: () => "JavaScript · Python · C++ · C · C# · Java · HTML/CSS · ASP.NET · PostgreSQL · SQL Server · Git",
   projects: () => PROJECTS.map(p => `${p.status === "live" ? "[live]" : "[soon]"} ${p.title.en}`).join("\n"),
+  education: () => "L.N. Gumilyov ENU — Computer Engineering and Software, 2024–2028, GPA 3.67/4.0\nAI-Sana, Stage 2 — 135 academic hours, July 2026",
   contact: () => "email:    nmukhamedali8@gmail.com\ntelegram: @nura1iev_krn\nlinkedin: /in/kayrali-nuraliyev-9852243b0",
   github: () => { window.open(`https://github.com/${GITHUB_USER}`, "_blank"); return "Opening GitHub..."; },
   lang: () => {
