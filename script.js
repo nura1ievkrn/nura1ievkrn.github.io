@@ -232,7 +232,7 @@ const COMMANDS = {
   skills: () => "JavaScript · Python · C++ · C · C# · Java · HTML/CSS · ASP.NET · PostgreSQL · SQL Server · Git",
   projects: () => PROJECTS.map(p => `${p.status === "live" ? "[live]" : "[soon]"} ${p.title.en}`).join("\n"),
   education: () => "L.N. Gumilyov ENU — Computer Engineering and Software, 2024–2028, GPA 3.67/4.0\nAI-Sana, Stage 2 — 135 academic hours, July 2026",
-  contact: () => "email:    nmukhamedali8@gmail.com\ntelegram: @nura1iev_krn\nlinkedin: /in/kayrali-nuraliyev-9852243b0",
+  contact: () => "email:    nmukhamedali8@gmail.com\ntelegram: @nura1iev_krn\nlinkedin: /in/kayrali-nuraliyev",
   github: () => { window.open(`https://github.com/${GITHUB_USER}`, "_blank"); return "Opening GitHub..."; },
   lang: () => {
     const codes = LANGS.map(l => l.code);
