@@ -7,6 +7,19 @@
 
 const PROJECTS = [
   {
+    title: { en: "Grades+", kk: "Grades+", ru: "Grades+" },
+    description: {
+      en: "Browser extension and bookmark tool for the Platonus gradebook at ENU: exam score targets, admission forecast and stipend radar. Works on phone and computer, no password, three languages. Formulas match Platonus in 7 of 7 subjects.",
+      kk: "ЕҰУ-дің Platonus журналына арналған кеңейтім мен бетбелгі: емтихан балы, допуск болжамы және стипендия радары. Телефонда да, компьютерде де жұмыс істейді, пароль сұрамайды, үш тілде. Формулалар Platonus-пен 7 пәннің 7-уінде дәл сәйкес келеді.",
+      ru: "Расширение и закладка для журнала Platonus в ЕНУ: баллы на экзамен, прогноз допуска и радар стипендии. Работает на телефоне и компьютере, без пароля, на трёх языках. Формулы совпадают с Platonus в 7 из 7 дисциплин."
+    },
+    tags: ["JavaScript", "Chrome Extension", "Node.js tests", "GitHub Pages"],
+    status: "live",
+    images: ["images/projects/grades-plus-1.png", "images/projects/grades-plus-2.png"],
+    demo: "https://nura1ievkrn.github.io/grades-plus/",
+    code: "https://github.com/nura1ievkrn/grades-plus"
+  },
+  {
     title: { en: "Portfolio Website", kk: "Портфолио сайты", ru: "Сайт-портфолио" },
     description: {
       en: "This website: a responsive dark design, live GitHub statistics, an interactive terminal and three languages. No frameworks.",
