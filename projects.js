@@ -7,6 +7,19 @@
 
 const PROJECTS = [
   {
+    title: { en: "JOLAQY", kk: "JOLAQY", ru: "JOLAQY" },
+    description: {
+      en: "A free web tool for intercity trips in Kazakhstan: splits the fare fairly between passengers so the driver still earns, prices parcels sent with a driver, and compares the price with the market. Searches any town or village, picks the trip date and time, and warns about snow and ice on the road. Works on any phone, in Kazakh and Russian.",
+      kk: "Қалааралық сапарға арналған тегін веб-құрал: жол ақысын жолаушылар арасында әділ бөледі, жүргізуші де пайда табады. Жүргізушімен жіберілетін сәлемдеменің бағасын есептеп, нарықтағы бағамен салыстырады. Кез келген қала мен ауылды табады, сапар күні мен уақытын таңдатады, жолдағы қар мен көктайғақ туралы ескертеді. Кез келген телефонда, қазақша және орысша.",
+      ru: "Бесплатный веб-сервис для поездок между городами Казахстана: честно делит стоимость между пассажирами так, чтобы водитель тоже зарабатывал, считает цену посылки и сравнивает её с рынком. Находит любой город и село, даёт выбрать дату и время, предупреждает о снеге и гололёде в пути. Работает на любом телефоне, на казахском и русском."
+    },
+    tags: ["JavaScript", "PWA", "OpenStreetMap", "Open-Meteo", "GitHub Pages"],
+    status: "live",
+    images: ["images/projects/jolaqy-1.png", "images/projects/jolaqy-2.png"],
+    demo: "https://nura1ievkrn.github.io/jolaky/",
+    code: "https://github.com/nura1ievkrn/jolaky"
+  },
+  {
     title: { en: "Grades+", kk: "Grades+", ru: "Grades+" },
     description: {
       en: "Browser extension and bookmark tool for the Platonus gradebook at ENU: exam score targets, admission forecast and stipend radar. Works on phone and computer, no password, three languages. Formulas match Platonus in 7 of 7 subjects.",
